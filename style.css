@@ -1,0 +1,303 @@
+/* 1. CONFIGURACIÓN GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Georgia', serif; /* Fuente con serifa para estilo gótico */
+}
+
+body {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden; /* Evita que el botón cree barras de scroll al saltar */
+    background: radial-gradient(circle, #2b0000 0%, #050505 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 2. CONTENEDOR PRINCIPAL Y GIF */
+.container {
+    text-align: center;
+    z-index: 1;
+}
+
+.tenor-gif-embed {
+    max-width: 400px !important; /* Tamaño ajustado del GIF */
+    margin: 0 auto !important;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+h1 {
+    font-size: 2.5rem; /* Ajusta el tamaño si es necesario */
+    color: #ffffff !important; /* ¡ESTA ES LA CLAVE! Pone las letras blancas por dentro */
+    text-align: center;
+    text-shadow: 0 0 15px rgba(255, 0, 0, 0.7); /* Brillo rojo místico tras el texto */
+    margin-top: 30px;
+    margin-bottom: 20px;
+    font-family: 'Georgia', serif; /* Mantén tu fuente gótica */
+}
+
+/* 3. BOTONES (SI / NO) */
+.btn {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 20px;
+    position: relative; /* Esto mantiene a los botones bajo control */
+    min-height: 60px;   /* Da espacio para que no se colapse */
+}
+
+.btn a {
+    text-decoration: none;
+    font-size: 1.5rem;
+    padding: 15px 30px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-block;
+    min-width: 120px;
+    text-align: center;
+}
+
+/* Botón SI - Estilo Vino */
+.btn a[href="si.html"] {
+    background-color: #2b0000;
+    color: #e0e0e0;
+    border: 2px solid #5a0000;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+}
+
+.btn a[href="si.html"]:hover {
+    background-color: #4a0000;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.4);
+}
+
+/* Botón NO - Estilo Ceniza */
+#btn-no {
+    background-color: #1a1a1a;
+    color: #888888;
+    border: 2px solid #333333;
+    position: relative; /* Cambia de absolute a relative para el inicio */
+    transition: all 0.2s ease;
+    z-index: 100;
+}
+
+/* 4. POEMA (Esquina superior izquierda) */
+.poema {
+    position: absolute;
+    top: 50px;
+    left: 50px;
+    color: rgba(224, 224, 224, 0.7);
+    font-style: italic;
+    line-height: 1.6;
+    pointer-events: none;
+}
+
+/* 5. OVERLAY DE INICIO (LA ROSA) */
+#overlay-inicio {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.95);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    cursor: pointer;
+    transition: opacity 1s ease;
+}
+
+.rosa-contenedor {
+    text-align: center;
+}
+
+.rosa {
+    font-size: 5rem;
+    /* Filtro para volver la rosa roja en negra/oscura */
+    filter: grayscale(100%) brightness(30%) sepia(100%) hue-rotate(-50deg) saturate(500%);
+    display: block;
+    margin-bottom: 15px;
+    animation: latido 2s infinite;
+}
+
+.pulsar {
+    color: #8b0000;
+    font-size: 1.2rem;
+    text-shadow: 0 0 5px rgba(255, 0, 0, 0.5);
+}
+
+/* 6. ANIMACIONES */
+@keyframes latido {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.1); opacity: 1; }
+}
+
+.neblina-activa::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Aumentamos la intensidad del negro y el rojo en los bordes */
+    box-shadow: inset 0 0 250px rgba(0, 0, 0, 1), inset 0 0 100px rgba(43, 0, 0, 0.5);
+    pointer-events: none; 
+    z-index: 9999; /* Por encima de TODO */
+    animation: pulsoNeblina 4s infinite ease-in-out;
+}
+
+@keyframes pulsoNeblina {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 0.8; box-shadow: inset 0 0 200px rgba(43, 0, 0, 0.4); }
+}
+.bat {
+    position: fixed;
+    font-size: 2rem;
+    z-index: 5; /* Pasan por detrás de los botones y el GIF */
+    opacity: 0;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Animación de vuelo */
+@keyframes fly {
+    0% {
+        transform: translate(-10vw, 10vh) scale(0.5) rotate(0deg);
+        opacity: 0;
+    }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.6; }
+    100% {
+        transform: translate(110vw, -10vh) scale(1.2) rotate(20deg);
+        opacity: 0;
+    }
+}
+
+/* Configuración individual para llenar el vacío */
+.bat1 { top: 20%; animation: fly 12s infinite linear; animation-delay: 0s; }
+.bat2 { top: 70%; animation: fly 15s infinite linear; animation-delay: 4s; }
+.bat3 { top: 40%; animation: fly 10s infinite linear; animation-delay: 7s; }
+.bat4 { top: 85%; animation: fly 18s infinite linear; animation-delay: 2s; }
+.spiderweb {
+    position: fixed;
+    bottom: 0;
+    width: 200px; /* Ajusta el tamaño según tu imagen */
+    height: 200px; /* Ajusta el tamaño según tu imagen */
+    z-index: 2; /* Pasan por detrás de los murciélagos, botones y el GIF */
+    opacity: 0.6; /* Un poco transparentes para que se integren */
+    pointer-events: none; /* No estorban al hacer clic */
+    user-select: none;
+    /* Un ligero brillo para que resalten un poco */
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.2));
+    background-size: contain;
+    background-repeat: no-repeat;
+    
+    /* Animación sutil de pulso */
+    animation: webPulse 6s infinite ease-in-out;
+}
+
+/* Telaraña de la esquina inferior izquierda */
+.left-web {
+    left: 0;
+    /* Reemplaza con la ruta real a tu imagen */
+    background-image: url('telaraña-izq.png');
+}
+
+/* Telaraña de la esquina inferior derecha */
+.right-web {
+    right: 0;
+    /* Reemplaza con la ruta real a tu imagen */
+    background-image: url('telaraña-der.png');
+}
+
+/* Animación de pulso para la opacidad */
+@keyframes webPulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.7; }
+}
+/* Estilo específico para la página del SI */
+.si-page {
+    background: radial-gradient(circle, #2b0000 0%, #050505 100%) !important; /* Fondo rojo vino profundo */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.mensaje-final {
+    color: #ffffff !important;
+    text-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
+    font-size: 3rem;
+    text-align: center;
+}
+
+#particles-js {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; /* Detrás del texto */
+    pointer-events: none;
+}
+/* --- ESTILO PARA EL TEXTO LARGO EN SI.HTML --- */
+.sub-mensaje {
+    /* 1. Comprimir el texto para que no sea tan extenso */
+    max-width: 700px; 
+    margin: 25px auto !important; /* Lo centra horizontalmente */
+    
+    /* 2. Color y bordes para que se note */
+    color: #ffffff !important; /* Blanco puro */
+    text-shadow: 
+        1px 1px 2px #ff0000, 
+        -1px -1px 2px #ff0000, 
+        1px -1px 2px #ff0000, 
+        -1px 1px 2px #ff0000; /* Crea el efecto de borde rojo */
+    
+    /* 3. Legibilidad */
+    font-size: 1.1rem;
+    line-height: 1.6; /* Espaciado entre líneas */
+    text-align: center;
+    padding: 0 20px;
+    font-family: 'Georgia', serif;
+}
+/* Contenedor del nuevo botón */
+.seccion-historia {
+    margin-top: 30px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Estilo del botón/cuadro */
+.boton-historia {
+    display: inline-block;
+    padding: 15px 25px;
+    background-color: rgba(0, 0, 0, 0.7); /* Fondo oscuro semi-transparente */
+    color: #ffffff !important;
+    text-decoration: none;
+    border: 2px solid #8b0000; /* Borde rojo oscuro */
+    border-radius: 10px;
+    font-family: 'Georgia', serif;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.3); /* Resplandor rojo suave */
+}
+
+/* Efecto al pasar el mouse */
+.boton-historia:hover {
+    background-color: #4a0000; /* Cambia a rojo vino */
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.7); /* Brillo más intenso */
+    transform: scale(1.05); /* Se agranda un poquito */
+    border-color: #ff0000;
+}
+
+.icono-historia {
+    margin: 0 10px;
+}
